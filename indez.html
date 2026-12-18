@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f8">
+<title>My Room ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+:root {
+  --pink:#efa5c0;
+  --pink-light:#fff0f5;
+  --blue:#a9c9ed;
+  --blue-light:#eff5ff;
+  --purple:#a99ab9;
+  --text:#746779;
+  --white:#fff;
+  --bg:#fff8fb;
+  --shadow:0 5px 20px rgba(190,145,170,.12);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Zen Maru Gothic',sans-serif;
+  padding-bottom:90px;
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:none;
+}
+
+header {
+  padding:18px 20px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:bold;
+  color:var(--pink);
+}
+
+.header-date {
+  font-size:12px;
+  color:var(--purple);
+}
+
+main {
+  max-width:600px;
+  margin:auto;
+  padding:0 15px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.room {
+  height:285px;
+  border-radius:25px;
+  background:linear-gradient(150deg,#fceaf2,#eaf3ff);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  padding-bottom:20px;
+  margin-bottom:15px;
+}
+
+.room::before {
+  content:"";
+  position:absolute;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:#fff8df;
+  top:30px;
+  right:35px;
+  opacity:.8;
+}
+
+.window {
+  position:absolute;
+  top:0;
+  right:20px;
+  width:115px;
+  height:120px;
+  border:7px solid #fff;
+  background:linear-gradient(#b9d9f5,#f9eff7);
+  border-radius:10px;
+  opacity:.8;
+}
+
+.shelf {
+  position:absolute;
+  left:0;
+  top:105px;
+  width:100px;
+  height:8px;
+  background:#e5c9ba;
+  border-radius:5px;
+}
+
+.bunny {
+  position:relative;
+  z-index:2;
+  width:112px;
+  height:112px;
+  border-radius:48% 48% 44% 44%;
+  background:#fff;
+  box-shadow:0 5px 15px #d7bdca55;
+  margin-bottom:7px;
+}
+
+.ear {
+  position:absolute;
+  width:29px;
+  height:75px;
+  border-radius:50%;
+  background:#fff;
+  top:-55px;
+  z-index:-1;
+}
+
+.ear.left { left:19px; transform:rotate(-12deg); }
+.ear.right { right:19px; transform:rotate(12deg); }
+
+.eye {
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#77717c;
+  top:44px;
+}
+
+.eye.left { left:30px; }
+.eye.right { right:30px; }
+
+.nose {
+  position:absolute;
+  top:59px;
+  left:51px;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.cheek {
+  position:absolute;
+  top:58px;
+  width:15px;
+  height:8px;
+  border-radius:50%;
+  background:#f7d5df;
+}
+
+.cheek.left { left:14px; }
+.cheek.right { right:14px; }
+
+.cat {
+  position:absolute;
+  z-index:2;
+  width:65px;
+  height:49px;
+  border-radius:50% 50% 45% 45%;
+  background:#a6a8b3;
+  bottom:27px;
+  right:18%;
+  box-shadow:0 5px 10px #77777733;
+}
+
+.cat::before,.cat::after {
+  content:"";
+  position:absolute;
+  top:-12px;
+  width:22px;
+  height:25px;
+  background:#a6a8b3;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+.cat::before { left:3px; }
+.cat::after { right:3px; }
+
+.room-message {
+  position:absolute;
+  top:24px;
+  left:17px;
+  background:#ffffffdd;
+  border-radius:18px;
+  padding:10px 14px;
+  font-size:13px;
+  z-index:3;
+}
+
+.room-caption {
+  font-size:12px;
+  margin-top:4px;
+  color:#8c7a91;
+}
+
+.weather {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-radius:20px;
+  padding:15px 18px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+}
+
+.weather strong {
+  font-size:28px;
+  color:var(--purple);
+}
+
+.weather small { color:#a89bae; }
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.card {
+  background:#fff;
+  border-radius:22px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  margin-bottom:13px;
+  min-width:0;
+}
+
+.card-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+
+.card-title span:first-child {
+  color:var(--pink);
+}
+
+.link {
+  background:none;
+  color:var(--purple);
+  font-size:12px;
+}
+
+.big-number {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--pink);
+}
+
+.blue-text { color:#83aee2; }
+
+.small {
+  font-size:12px;
+  color:#aa9eae;
+}
+
+.task {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 0;
+  border-bottom:1px solid #f7edf2;
+  font-size:13px;
+}
+
+.task:last-child { border:0; }
+
+.task input { accent-color:var(--pink); }
+
+.task.done span { text-decoration:line-through; opacity:.5; }
+
+.tag {
+  margin-left:auto;
+  font-size:10px;
+  border-radius:20px;
+  padding:3px 8px;
+  background:var(--pink-light);
+  color:#d78da9;
+}
+
+.tag.仕事 { background:var(--blue-light); color:#7c9dc9; }
+.tag.家族 { background:#f5efff; color:#a38cbe; }
+
+.diary-text {
+  font-size:13px;
+  line-height:1.8;
+}
+
+.primary {
+  background:var(--pink);
+  color:white;
+  border-radius:20px;
+  padding:10px 17px;
+  font-weight:bold;
+}
+
+.secondary {
+  background:var(--blue-light);
+  color:#7c9dc9;
+  border-radius:20px;
+  padding:10px 15px;
+}
+
+input,textarea,select {
+  width:100%;
+  border:1px solid #f0e3ed;
+  border-radius:12px;
+  padding:11px;
+  color:var(--text);
+  background:#fffafd;
+  outline:none;
+  margin:5px 0 10px;
+}
+
+textarea { resize:vertical; min-height:85px; }
+
+.form-label {
+  font-size:12px;
+  font-weight:bold;
+}
+
+.form-card { margin-bottom:15px; }
+
+.bottom-nav {
+  position:fixed;
+  z-index:10;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:#ffffffed;
+  border-top:1px solid #f4eaf1;
+  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(12px);
+}
+
+.nav-btn {
+  background:none;
+  color:#b7aabd;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  font-size:10px;
+  min-width:52px;
+}
+
+.nav-btn b { font-size:22px; }
+
+.nav-btn.active { color:var(--pink); }
+
+.section-title {
+  font-size:20px;
+  margin:15px 4px;
+}
+
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  text-align:center;
+  gap:5px;
+}
+
+.calendar-grid div {
+  padding:9px 0;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.calendar-grid .day { background:#fff5f9; }
+.calendar-grid .today { background:var(--pink); color:white; }
+.calendar-grid .selected { outline:2px solid var(--blue); }
+.calendar-grid .weekday { color:#b19eaf; font-size:11px; }
+
+.item-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #f5edf3;
+  font-size:13px;
+}
+
+.item-row:last-child { border:0; }
+
+.chat-box {
+  height:350px;
+  overflow-y:auto;
+  background:#fff;
+  border-radius:20px;
+  padding:14px;
+  margin-bottom:10px;
+}
+
+.bubble {
+  max-width:85%;
+  padding:10px 14px;
+  border-radius:16px;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:10px;
+}
+
+.bubble.bot { background:var(--pink-light); }
+.bubble.me { background:var(--blue-light); margin-left:auto; }
+
+.chat-form {
+  display:flex;
+  gap:7px;
+}
+
+.chat-form input { margin:0; }
+.chat-form button { flex-shrink:0; }
+
+.progress {
+  height:9px;
+  border-radius:20px;
+  background:#f1eaf4;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#efa5c0,#a9c9ed);
+  width:0%;
+}
+
+.empty {
+  color:#b6a9b9;
+  font-size:12px;
+  padding:10px 0;
+}
+
+@media(min-width:600px) {
+  body { padding-bottom:20px; }
+  .bottom-nav {
+    position:static;
+    max-width:600px;
+    margin:20px auto;
+    border-radius:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">My Room ♡</div>
+  <div class="header-date" id="headerDate"></div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+  <div class="room">
+    <div class="window"></div>
+    <div class="shelf"></div>
+    <div class="room-message" id="greeting">
+      おかえりなさい！♡
+    </div>
+
+    <div class="bunny">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose">×</div>
+      <div class="cheek left"></div>
+      <div class="cheek right"></div>
+    </div>
+    <div class="cat"></div>
+    <div class="room-caption">今日も一日おつかれさま ♡</div>
+  </div>
+
+  <div class="weather">
+    <div>
+      <strong id="todayDate">--.--</strong>
+      <div class="small" id="todayWeek"></div>
+    </div>
+    <div style="text-align:right">
+      <strong style="font-size:20px;color:#e9b46c">☀</strong>
+      <div class="small">今日も素敵な一日に ♡</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">
+        <span>▦ カレンダー</span>
+        <button class="link" onclick="showPage('calendar')">すべて見る ›</button>
+      </div>
+      <div class="big-number" id="homeEventDate">--</div>
+      <div class="small" id="nextEvent">予定を登録してね</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>☑ Todo</span>
+        <button class="link" onclick="showPage('todo')">すべて見る ›</button>
+      </div>
+      <div class="big-number" id="todoCount">0</div>
+      <div class="small">残っているタスク</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>◷ あと何日？</span>
+        <button class="link" onclick="showPage('other')">一覧 ›</button>
+      </div>
+      <div class="big-number" id="beautyCount">--</div>
+      <div class="small">定期メンテナンス</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>￥ 家計簿</span>
+        <button class="link" onclick="showPage('money')">詳細 ›</button>
+      </div>
+      <div class="big-number blue-text" id="homeBalance">¥0</div>
+      <div class="small">今月使える金額</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>♡ 今日のひとこと日記</span>
+      <button class="link" onclick="showPage('diary')">編集 ›</button>
+    </div>
+    <div class="diary-text" id="homeDiary">
+      今日の出来事を記録してみよう！
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>🐰 うさぎちゃんから</span>
+      <button class="link" onclick="showPage('chat')">お話しする ›</button>
+    </div>
+    <div class="diary-text" id="homeAdvice">
+      今日も一緒に頑張りましょう！♡
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="calendar">
+  <h2 class="section-title">カレンダー ♡</h2>
+  <div class="card">
+    <div class="card-title">
+      <button class="secondary" onclick="changeMonth(-1)">‹</button>
+      <span id="calendarTitle"></span>
+      <button class="secondary" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <span id="selectedDateTitle">今日の予定</span>
+    </div>
+    <div id="eventList"></div>
+  </div>
+  <div class="card form-card">
+    <div class="card-title">予定を追加する</div>
+    <label class="form-label">日付</label>
+    <input type="date" id="eventDate">
+    <label class="form-label">予定</label>
+    <input id="eventName" placeholder="例：友達とカフェ">
+    <label class="form-label">時間</label>
+    <input type="time" id="eventTime">
+    <button class="primary" onclick="addEvent()">予定を登録 ♡</button>
+  </div>
+</section>
+
+<!-- TODO -->
+<section class="page" id="todo">
+  <h2 class="section-title">Todoリスト ♡</h2>
+  <div class="card form-card">
+    <div class="card-title">新しいTodoを追加</div>
+    <input id="taskName" placeholder="やることを入力してね">
+    <select id="taskCategory">
+      <option value="自分">自分</option>
+      <option value="仕事">仕事</option>
+      <option value="家族">家族</option>
+    </select>
+    <button class="primary" onclick="addTask()">追加する ＋</button>
+  </div>
+  <div class="card">
+    <div class="card-title">やること一覧</div>
+    <div id="taskList"></div>
+  </div>
+</section>
+
+<!-- MONEY -->
+<section class="page" id="money">
+  <h2 class="section-title">家計簿 ♡</h2>
+  <div class="card">
+    <div class="small">今月の収入</div>
+    <div class="big-number blue-text" id="incomeTotal">¥0</div>
+    <div class="small">今月の支出</div>
+    <div class="big-number" id="expenseTotal">¥0</div>
+    <div class="small">今月の残り予算</div>
+    <div class="big-number blue-text" id="remainingMoney">¥0</div>
+    <div class="progress"><div id="budgetBar"></div></div>
+  </div>
+
+  <div class="card form-card">
+    <div class="card-title">お金を記録する</div>
+    <label class="form-label">内容</label>
+    <input id="moneyName" placeholder="例：スーパー、給料">
+    <label class="form-label">金額</label>
+    <input id="moneyAmount" type="number" min="1" placeholder="金額を入力">
+    <label class="form-label">種類</label>
+    <select id="moneyType">
+      <option value="expense">支出</option>
+      <option value="income">収入</option>
+    </select>
+    <label class="form-label">日付</label>
+    <input type="date" id="moneyDate">
+    <button class="primary" onclick="addMoney()">記録する ♡</button>
+  </div>
+
+  <div class="card form-card">
+    <div class="card-title">今月の貯金目標</div>
+    <label class="form-label">今月いくら貯めたい？</label>
+    <input type="number" id="savingGoal" placeholder="例：30000">
+    <label class="form-label">今月の予算（支出上限）</label>
+    <input type="number" id="monthlyBudget" placeholder="例：150000">
+    <button class="secondary" onclick="saveBudget()">設定を保存</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">最近のお金の記録</div>
+    <div id="moneyList"></div>
+  </div>
+</section>
+
+<!-- DIARY -->
+<section class="page" id="diary">
+  <h2 class="section-title">今日の日記 ♡</h2>
+  <div class="card">
+    <div class="card-title">今日の出来事</div>
+    <div class="small" id="diaryDate"></div>
+    <textarea id="diaryInput" placeholder="今日は何をした？どんな気持ちだった？"></textarea>
+    <button class="primary" onclick="saveDiary()">日記を保存 ♡</button>
+  </div>
+  <div class="card">
+    <div class="card-title">今日の記録</div>
+    <div id="diarySaved" class="diary-text">まだ日記はありません。</div>
+  </div>
+</section>
+
+<!-- OTHER -->
+<section class="page" id="other">
+  <h2 class="section-title">定期メンテナンス ♡</h2>
+  <div class="card">
+    <div class="card-title">前回から何日経った？</div>
+    <div id="beautyList"></div>
+  </div>
+  <div class="card form-card">
+    <div class="card-title">新しい項目を追加</div>
+    <input id="beautyName" placeholder="例：美容室、まつパ">
+    <label class="form-label">前回行った日</label>
+    <input type="date" id="beautyDate">
+    <button class="primary" onclick="addBeauty()">追加する ＋</button>
+  </div>
+  <div class="card">
+    <div class="card-title">アプリについて</div>
+    <p class="small">My Room ♡</p>
+    <p class="small">あなた専用のライフ管理アプリ</p>
+    <button class="secondary" onclick="resetData()">すべてのデータを削除</button>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="chat">
+  <h2 class="section-title">うさぎちゃん ♡</h2>
+  <div class="card">
+    <div class="small">あなた専属の秘書</div>
+    <div class="chat-box" id="chatBox">
+      <div class="bubble bot">
+        おかえりなさい！🐰<br>
+        今日もお手伝いしますね。<br>
+        何かお困りのことはありますか？
+      </div>
+    </div>
+    <div class="chat-form">
+      <input id="chatInput" placeholder="うさぎちゃんに話しかける">
+      <button class="primary" onclick="sendChat()">送信</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><b>⌂</b>ホーム</button>
+  <button class="nav-btn" data-page="calendar" onclick="showPage('calendar')"><b>▦</b>カレンダー</button>
+  <button class="nav-btn" data-page="todo" onclick="showPage('todo')"><b>☑</b>Todo</button>
+  <button class="nav-btn" data-page="money" onclick="showPage('money')"><b>￥</b>家計簿</button>
+  <button class="nav-btn" data-page="other" onclick="showPage('other')"><b>⌘</b>その他</button>
+</nav>
+
+<script>
+// データの読み込み・保存
+const defaultData = {
+  tasks:[],
+  events:[],
+  money:[],
+  beauty:[],
+  diaries:{},
+  budget:150000,
+  savingGoal:30000
+};
+
+let data = {};
+try {
+  data = {...defaultData,...JSON.parse(localStorage.getItem('myRoomData') || '{}')};
+} catch(e) {
+  data = {...defaultData};
+}
+
+function saveData() {
+  localStorage.setItem('myRoomData',JSON.stringify(data));
+  renderAll();
+}
+
+function todayString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function formatMoney(n) {
+  return '¥'+Number(n||0).toLocaleString('ja-JP');
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+// 画面切り替え
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(el=>{
+    el.classList.toggle('active',el.dataset.page===page);
+  });
+
+  if(page==='calendar') renderCalendar();
+  if(page==='todo') renderTasks();
+  if(page==='money') renderMoney();
+  if(page==='other') renderBeauty();
+  if(page==='diary') renderDiary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// 日付表示
+const now = new Date();
+const weekdays = ['日','月','火','水','木','金','土'];
+
+document.getElementById('headerDate').textContent =
+  `${now.getFullYear()}.${now.getMonth()+1}.${now.getDate()}`;
+
+document.getElementById('todayDate').textContent =
+  `${now.getMonth()+1}.${String(now.getDate()).padStart(2,'0')}`;
+
+document.getElementById('todayWeek').textContent =
+  weekdays[now.getDay()]+'曜日';
+
+document.getElementById('diaryDate').textContent=todayString();
+
+document.getElementById('eventDate').value=todayString();
+document.getElementById('moneyDate').value=todayString();
+document.getElementById('beautyDate').value=todayString();
+
+document.getElementById('greeting').textContent =
+  now.getHours()<11?'おはようございます！♡':
+  now.getHours()<18?'こんにちは！♡':'おかえりなさい！♡';
+
+// カレンダー
+let calendarDate = new Date();
+let selectedDate = todayString();
+
+function changeMonth(diff) {
+  calendarDate.setMonth(calendarDate.getMonth()+diff);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const y=calendarDate.getFullYear();
+  const m=calendarDate.getMonth();
+  document.getElementById('calendarTitle').textContent=`${y}年 ${m+1}月`;
+
+  const first=new Date(y,m,1).getDay();
+  const last=new Date(y,m+1,0).getDate();
+  const grid=document.getElementById('calendarGrid');
+
+  grid.innerHTML=['日','月','火','水','木','金','土']
+    .map(d=>`<div class="weekday">${d}</div>`).join('');
+
+  for(let i=0;i<first;i++) grid.innerHTML+='<div></div>';
+
+  for(let d=1;d<=last;d++) {
+    const date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hasEvent=data.events.some(e=>e.date===date);
+    const cls=[
+      'day',
+      date===todayString()?'today':'',
+      date===selectedDate?'selected':''
+    ].join(' ');
+
+    grid.innerHTML+=`<div class="${cls}" onclick="selectDate('${date}')">
+      ${d}${hasEvent?'<span style="color:#efa5c0"> •</span>':''}
+    </div>`;
+  }
+  renderEvents();
+}
+
+function selectDate(date) {
+  selectedDate=date;
+  renderCalendar();
+}
+
+function renderEvents() {
+  document.getElementById('selectedDateTitle').textContent=selectedDate+' の予定';
+  const list=data.events.filter(e=>e.date===selectedDate);
+  document.getElementById('eventList').innerHTML=list.length
+    ?list.map((e,i)=>`
+      <div class="item-row">
+        <span>${escapeHTML(e.time||'終日')}　${escapeHTML(e.name)}</span>
+        <button class="link" onclick="deleteEvent(${data.events.indexOf(e)})">削除</button>
+      </div>`).join('')
+    :'<div class="empty">この日の予定はありません。</div>';
+}
+
+function addEvent() {
+  const name=document.getElementById('eventName').value.trim();
+  const date=document.getElementById('eventDate').value;
+  const time=document.getElementById('eventTime').value;
+  if(!name||!date) return alert('予定と日付を入力してね！');
+  data.events.push({name,date,time});
+  document.getElementById('eventName').value='';
+  selectedDate=date;
+  calendarDate=new Date(date+'T00:00:00');
+  saveData();
+  showPage('calendar');
+}
+
+function deleteEvent(index) {
+  if(!confirm('この予定を削除しますか？')) return;
+  data.events.splice(index,1);
+  saveData();
+}
+
+// Todo
+function addTask() {
+  const name=document.getElementById('taskName').value.trim();
+  const category=document.getElementById('taskCategory').value;
+  if(!name) return alert('Todoを入力してね！');
+  data.tasks.push({name,category,done:false});
+  document.getElementById('taskName').value='';
+  saveData();
+}
+
+function toggleTask(index) {
+  data.tasks[index].done=!data.tasks[index].done;
+  saveData();
+}
+
+function deleteTask(index) {
+  data.tasks.splice(index,1);
+  saveData();
+}
+
+function renderTasks() {
+  const list=document.getElementById('taskList');
+  list.innerHTML=data.tasks.length
+    ?data.tasks.map((t,i)=>`
+      <div class="task ${t.done?'done':''}">
+        <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+        <span>${escapeHTML(t.name)}</span>
+        <span class="tag ${t.category}">${escapeHTML(t.category)}</span>
+        <button class="link" onclick="deleteTask(${i})">×</button>
+      </div>`).join('')
+    :'<div class="empty">Todoはまだありません ♡</div>';
+}
+
+// 家計簿
+function addMoney() {
+  const name=document.getElementById('moneyName').value.trim();
+  const amount=Number(document.getElementById('moneyAmount').value);
+  const type=document.getElementById('moneyType').value;
+  const date=document.getElementById('moneyDate').value;
+  if(!name||!amount||amount<=0||!date)
+    return alert('内容・金額・日付を正しく入力してね！');
+
+  data.money.push({name,amount,type,date});
+  document.getElementById('moneyName').value='';
+  document.getElementById('moneyAmount').value='';
+  saveData();
+}
+
+function saveBudget() {
+  data.budget=Number(document.getElementById('monthlyBudget').value)||data.budget;
+  data.savingGoal=Number(document.getElementById('savingGoal').value)||0;
+  saveData();
+  alert('予算を保存したよ！');
+}
+
+function deleteMoney(index) {
+  if(!confirm('この記録を削除しますか？')) return;
+  data.money.splice(index,1);
+  saveData();
+}
+
+function renderMoney() {
+  const month=todayString().slice(0,7);
+  const records=data.money.filter(m=>m.date.startsWith(month));
+  const income=records.filter(m=>m.type==='income').reduce((s,m)=>s+m.amount,0);
+  const expense=records.filter(m=>m.type==='expense').reduce((s,m)=>s+m.amount,0);
+  const remaining=data.budget-expense;
+
+  document.getElementById('incomeTotal').textContent=formatMoney(income);
+  document.getElementById('expenseTotal').textContent=formatMoney(expense);
+  document.getElementById('remainingMoney').textContent=formatMoney(remaining);
+  document.getElementById('homeBalance').textContent=formatMoney(remaining);
+
+  const percent=data.budget>0?Math.min(100,expense/data.budget*100):0;
+  document.getElementById('budgetBar').style.width=percent+'%';
+
+  document.getElementById('monthlyBudget').value=data.budget;
+  document.getElementById('savingGoal').value=data.savingGoal||'';
+
+  document.getElementById('moneyList').innerHTML=records.length
+    ?records.slice().reverse().map(m=>`
+      <div class="item-row">
+        <span>${escapeHTML(m.date)}　${escapeHTML(m.name)}</span>
+        <span style="color:${m.type==='income'?'#83aee2':'#efa5c0'}">
+          ${m.type==='income'?'+':'-'}${formatMoney(m.amount)}
+        </span>
+        <button class="link" onclick="deleteMoney(${data.money.indexOf(m)})">×</button>
+      </div>`).join('')
+    :'<div class="empty">記録はまだありません。</div>';
+}
+
+// 日記
+function saveDiary() {
+  const text=document.getElementById('diaryInput').value.trim();
+  data.diaries[todayString()]=text;
+  saveData();
+  alert('日記を保存したよ ♡');
+}
+
+function renderDiary() {
+  const text=data.diaries[todayString()]||'';
+  document.getElementById('diaryInput').value=text;
+  document.getElementById('diarySaved').textContent=text||'まだ日記はありません。';
+}
+
+// 定期メンテナンス
+function addBeauty() {
+  const name=document.getElementById('beautyName').value.trim();
+  const date=document.getElementById('beautyDate').value;
+  if(!name||!date) return alert('名前と日付を入力してね！');
+  data.beauty.push({name,date});
+  document.getElementById('beautyName').value='';
+  saveData();
+}
+
+function deleteBeauty(index) {
+  data.beauty.splice(index,1);
+  saveData();
+}
+
+function updateBeauty(index) {
+  const date=prompt('今回行った日を入力してね（YYYY-MM-DD）',todayString());
+  if(!date||! /^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+  const parsed=new Date(date+'T00:00:00');
+  if(Number.isNaN(parsed.getTime())||parsed>new Date()) return alert('正しい過去の日付を入力してね。');
+  data.beauty[index].date=date;
+  saveData();
+}
+
+function renderBeauty() {
+  document.getElementById('beautyList').innerHTML=data.beauty.length
+    ?data.beauty.map((b,i)=>{
+      const days=Math.floor((new Date(todayString()+'T00:00:00')-new Date(b.date+'T00:00:00'))/86400000);
+      return `<div class="item-row">
+        <div>
+          <strong>${escapeHTML(b.name)}</strong><br>
+          <span class="small">前回：${escapeHTML(b.date)} ／ ${days}日経過</span>
+        </div>
+        <div>
+          <button class="link" onclick="updateBeauty(${i})">更新</button>
+          <button class="link" onclick="deleteBeauty(${i})">×</button>
+        </div>
+      </div>`;
+    }).join('')
+    :'<div class="empty">美容室やまつパなどを登録してね ♡</div>';
+
+  const first=data.beauty[0];
+  if(first) {
+    const days=Math.floor((new Date(todayString())-new Date(first.date+'T00:00:00'))/86400000);
+    document.getElementById('beautyCount').textContent=days+'日';
+  } else {
+    document.getElementById('beautyCount').textContent='未登録';
+  }
+}
+
+// うさぎちゃんチャット（現在は簡易応答）
+function sendChat() {
+  const input=document.getElementById('chatInput');
+  const message=input.value.trim();
+  if(!message) return;
+
+  const box=document.getElementById('chatBox');
+  box.innerHTML+=`<div class="bubble me">${escapeHTML(message)}</div>`;
+
+  let reply='かしこまりました！何かあればいつでもお手伝いしますね ♡';
+
+  if(message.includes('予定'))
+    reply='予定の登録はカレンダーからできますよ！忘れずに記録しておきましょうね。';
+  else if(message.includes('Todo')||message.includes('タスク'))
+    reply='Todoリストから追加できます！ひとつずつ片付けていきましょう ♡';
+  else if(message.includes('お金')||message.includes('支出'))
+    reply='家計簿で今月の収支を確認できますよ。無理のないペースで貯金しましょう！';
+  else if(message.includes('疲れ'))
+    reply='今日もお疲れさまでした。少し休憩して、ゆっくり過ごしてくださいね ♡';
+  else if(message.includes('ありがとう'))
+    reply='どういたしまして！いつでも頼ってくださいね ♡';
+
+  setTimeout(()=>{
+    box.innerHTML+=`<div class="bubble bot">${escapeHTML(reply)}</div>`;
+    box.scrollTop=box.scrollHeight;
+  },250);
+
+  input.value='';
+  box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById('chatInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') sendChat();
+});
+
+// データ初期化
+function resetData() {
+  if(!confirm('保存したデータをすべて削除しますか？')) return;
+  localStorage.removeItem('myRoomData');
+  data={...defaultData};
+  saveData();
+  showPage('home');
+}
+
+// ホーム画面の更新
+function renderHome() {
+  const pending=data.tasks.filter(t=>!t.done);
+  document.getElementById('todoCount').textContent=pending.length;
+
+  const next=data.events
+    .filter(e=>e.date>=todayString())
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+
+  document.getElementById('homeEventDate').textContent=
+    next?new Date(next.date+'T00:00:00').getDate()+'日':'--';
+
+  document.getElementById('nextEvent').textContent=
+    next?`${next.date} ${next.time||''} ${next.name}`:'予定を登録してね ♡';
+
+  const diary=data.diaries[todayString()];
+  document.getElementById('homeDiary').textContent=
+    diary||'今日はどんな一日になるかな？日記を書いてみよう ♡';
+
+  const messages=[
+    '今日も一緒に頑張りましょう！♡',
+    'Todoを確認して、できることから進めましょうね。',
+    '無理は禁物ですよ。休憩も忘れずに！'
+  ];
+  document.getElementById('homeAdvice').textContent=messages[now.getDate()%messages.length];
+
+  renderMoney();
+  renderTasks();
+  renderBeauty();
+}
+
+function renderAll() {
+  renderHome();
+  if(document.getElementById('calendar').classList.contains('active')) renderCalendar();
+  if(document.getElementById('diary').classList.contains('active')) renderDiary();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
